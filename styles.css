@@ -270,6 +270,160 @@ p { margin-bottom: 1rem; }
   margin-bottom: 0;
 }
 
+/* Cartões de interesse (página inicial) */
+.interest-card {
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--color-accent);
+  overflow: hidden;
+}
+
+.card-formula,
+.featured-formula {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.card-formula {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.75rem;
+  margin-bottom: 1.1rem;
+  font-size: 0.82rem;
+}
+
+.card-formula mjx-container[display="true"],
+.featured-formula mjx-container[display="true"] {
+  margin: 0.5rem 0 !important;
+}
+
+.interest-card:hover .card-formula {
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+/* ============================================================
+   EM DESTAQUE (página inicial)
+   ============================================================ */
+.featured-grid > *,
+.grid-cards > * {
+  min-width: 0;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.featured-project {
+  border-left: 4px solid var(--color-accent);
+  padding: 2rem;
+}
+
+.featured-project h3 {
+  font-size: 1.45rem;
+  margin-bottom: 1rem;
+}
+
+.featured-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--color-accent) !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.featured-formula {
+  padding: 0.25rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.featured-project .project-links {
+  margin-top: 1.25rem;
+}
+
+.featured-project .project-links a {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg-alt);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.featured-project .project-links a:hover {
+  background: #eef2ff;
+  border-color: var(--color-accent);
+}
+
+.featured-notes-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.9rem;
+}
+
+.mini-note-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.mini-note {
+  display: block;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.mini-note:hover {
+  transform: translateX(3px);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.mini-note-title {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.mini-note-desc {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--color-text-light);
+}
+
+.featured-more {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.featured-more::after {
+  content: ' →';
+}
+
+@media (max-width: 860px) {
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-project {
+    padding: 1.5rem;
+  }
+}
+
 /* ============================================================
    NOTAS DE ESTUDO
    ============================================================ */

@@ -4,13 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jeann Rocha — Matemática</title>
-  <meta name="description" content="Site pessoal de Seu Nome, estudante de Matemática.">
+  <meta name="description" content="Site pessoal de Jeann Rocha, estudante de Matemática na FGV EMAp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      chtml: { scale: 1.05 }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
-<body>
+<body id="top">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">Jeann Rocha</a>
@@ -48,7 +55,7 @@
           </ul>
         </div>
         <figure class="hero-photo">
-          <img src="foto.png" alt="Foto de Seu Nome" onerror="this.style.display='none'">
+          <img src="foto.png" alt="Foto de Jeann Rocha" onerror="this.style.display='none'">
         </figure>
       </div>
     </section>
@@ -57,16 +64,70 @@
       <div class="container">
         <h2 class="section-title">Temas de Interesse</h2>
         <p class="section-sub">Temas que mais gosto da matemática.</p>
-        <div class="grid-cards">
-          <article class="card">
+        <div class="grid-cards interest-cards">
+          <article class="card interest-card">
+            <div class="card-formula">\[ \lim_{n \to \infty} \int f_n \, d\mu = \int \lim_{n \to \infty} f_n \, d\mu \]</div>
             <h3>Análise</h3>
+            <p>O rigor dos limites, da continuidade e da integração, da reta real à teoria da medida e aos espaços \(L^p\).</p>
           </article>
-          <article class="card">
+          <article class="card interest-card">
+            <div class="card-formula">\[ f^{-1}(U) \text{ é aberto para todo } U \text{ aberto} \]</div>
             <h3>Topologia</h3>
+            <p>A geometria do que permanece sob deformações contínuas: compacidade, conexidade e homotopia de caminhos.</p>
           </article>
-          <article class="card">
+          <article class="card interest-card">
+            <div class="card-formula">\[ df(B_t) = f'(B_t)\,dB_t + \tfrac{1}{2} f''(B_t)\,dt \]</div>
             <h3>Probabilidade</h3>
+            <p>O acaso tratado com precisão: medidas de probabilidade, martingais, movimento browniano e cálculo de Itô.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Em destaque</h2>
+        <p class="section-sub">Minha pesquisa atual e as notas de estudo mais recentes.</p>
+        <div class="featured-grid">
+          <article class="card featured-project">
+            <p class="featured-label">Iniciação científica · 2025.2 – 2026.1</p>
+            <h3>Movimento Browniano, Cálculo Estocástico e Dependência de Caminhos</h3>
+            <div class="featured-formula">\[ f(t, X_t) = f(0, X_0) + \int_0^t \mathcal{D} f \, ds + \int_0^t \nabla_{\omega} f \, dX_s + \frac{1}{2} \int_0^t \nabla_{\omega}^2 f \, d[X]_s \]</div>
+            <p>Investigação dos fundamentos do cálculo estocástico clássico e de sua generalização funcional, o cálculo
+              funcional de Itô, visando compreender como a dependência do passado pode ser incorporada de forma consistente
+              na modelagem de sistemas estocásticos.</p>
+            <p class="project-links">
+              <a href="projetos/Relatorio PIBIC 2025-2026.pdf">Relatório</a>
+              <a href="projetos/FITO_TCC.pdf">TCC</a>
+              <a href="projetos/Poster_PT.pdf">Pôster</a>
+              <a href="projetos.html">Todos os projetos</a>
+            </p>
+          </article>
+
+          <div class="featured-notes">
+            <h3 class="featured-notes-title">Notas recentes</h3>
+            <ul class="mini-note-list">
+              <li>
+                <a class="mini-note" href="notas/Teoria_da_Medida.pdf">
+                  <span class="mini-note-title">Teoria da Medida</span>
+                  <span class="mini-note-desc">Integral, espaços \(L^p\), medida produto e probabilidade</span>
+                </a>
+              </li>
+              <li>
+                <a class="mini-note" href="notas/Álgebra.pdf">
+                  <span class="mini-note-title">Álgebra</span>
+                  <span class="mini-note-desc">Teoria de grupos, anéis e corpos</span>
+                </a>
+              </li>
+              <li>
+                <a class="mini-note" href="notas/Analise_Complexa.pdf">
+                  <span class="mini-note-title">Análise Complexa</span>
+                  <span class="mini-note-desc">Funções holomorfas, singularidades e a esfera de Riemann</span>
+                </a>
+              </li>
+            </ul>
+            <a class="featured-more" href="notas.html">Ver todas as notas</a>
+          </div>
         </div>
       </div>
     </section>
