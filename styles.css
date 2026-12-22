@@ -484,19 +484,6 @@ figcaption {
 
 .suave { color: var(--tinta-suave); }
 
-.projeto-extra {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 1rem 3rem;
-  margin-top: 5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--fio);
-}
-
-.projeto-extra h2 { font-size: 1.6rem; margin-bottom: 0.3rem; }
-
 /* ============================================================
    CONTATO (uma única composição, da altura da tela)
    ============================================================ */
