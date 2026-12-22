@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0a2258">
   <script src="fundo.js" defer></script>
+  <script src="projetos.js" defer></script>
 </head>
 <body id="top" data-figura="klein">
 
@@ -42,15 +43,20 @@
 
     <section class="section conteudo">
       <div class="container">
-        <ul class="linhas">
-          <li class="linha">
-            <a class="linha-capa" href="projetos/Poster_PT.pdf" tabindex="-1" aria-hidden="true">
-              <img src="capas/poster.jpg" alt="" width="400" height="566" loading="lazy">
-            </a>
-            <div class="linha-corpo">
+        <article class="projeto-principal">
+            <figure>
+              <canvas data-desenho="browniano" role="img" aria-label="Trajetórias simuladas do movimento browniano"></canvas>
+              <figcaption>Trajetórias simuladas do movimento browniano. Em creme, uma delas e o maior valor que ela já atingiu.</figcaption>
+            </figure>
+          <div class="projeto-texto">
+            <div>
               <h2>Movimento Browniano, Cálculo Estocástico e Dependência de Caminhos</h2>
               <p class="suave">Iniciação científica, 2025.2 a 2026.1</p>
-              <p>Investigação dos fundamentos do cálculo estocástico clássico e de sua generalização funcional, para compreender como a dependência do passado pode ser incorporada de forma consistente na modelagem de sistemas estocásticos.</p>
+            </div>
+            <div>
+              <p>Investigação dos fundamentos do cálculo estocástico clássico e de sua generalização
+                funcional, para compreender como a dependência do passado pode ser incorporada de forma
+                consistente na modelagem de sistemas estocásticos.</p>
               <ul class="arquivos">
                 <li><a href="projetos/Relatorio PIBIC 2025-2026.pdf">Relatório</a></li>
                 <li><a href="projetos/FITO_TCC.pdf">TCC</a></li>
@@ -59,64 +65,60 @@
                 <li><a href="https://www.yurisaporito.com" target="_blank" rel="noopener">Orientador</a></li>
               </ul>
             </div>
-          </li>
+          </div>
+        </article>
 
-          <li class="linha">
-            <a class="linha-capa" href="projetos/Funções Elípticas.pdf" tabindex="-1" aria-hidden="true">
-              <img src="capas/funcoes-elipticas.jpg" alt="" width="400" height="566" loading="lazy">
-            </a>
-            <div class="linha-corpo">
-              <h2>Funções Elípticas</h2>
-              <p class="suave">Programa de mentoria, 2025.2</p>
-              <p>Estudo da representação das funções elípticas por séries e produtos, de seus polos e zeros e do papel dos reticulados complexos em sua estrutura.</p>
+        <div class="projetos-trio">
+          <article>
+            <figure>
+              <canvas data-desenho="eliptica" role="img" aria-label="Curvas de nível de uma função elíptica"></canvas>
+              <figcaption>Módulo e fase da função ℘ de Weierstrass, que se repete em cada célula do reticulado.</figcaption>
+            </figure>
+            <h2>Funções Elípticas</h2>
+            <p class="suave">Programa de mentoria, 2025.2</p>
+            <p>Estudo da representação das funções elípticas por séries e produtos, de seus polos e zeros e do papel dos reticulados complexos em sua estrutura.</p>
               <ul class="arquivos">
                 <li><a href="projetos/Funções Elípticas.pdf">Anotações</a></li>
                 <li><a href="projetos/978-3-642-52244-4.pdf">Livro</a></li>
                 <li><a href="https://emap.fgv.br/professores/cesar-camacho" target="_blank" rel="noopener">Mentor</a></li>
               </ul>
-            </div>
-          </li>
+          </article>
 
-          <li class="linha">
-            <a class="linha-capa" href="projetos/Modelagem_Estatística___Trabalho.pdf" tabindex="-1" aria-hidden="true">
-              <img src="capas/sobredispersao.jpg" alt="" width="400" height="566" loading="lazy">
-            </a>
-            <div class="linha-corpo">
-              <h2>Sobredispersão em modelos de contagem</h2>
-              <p class="suave">Trabalho de Modelagem Estatística, 2025.1</p>
-              <p>A partir do conjunto de dados <em>RecreationDemand</em>, foram ajustados e comparados modelos Poisson, Binomial Negativa e Poisson Inflado de Zeros, com teste formal de sobredispersão e análise do excesso de zeros.</p>
+          <article>
+            <figure>
+              <canvas data-desenho="contagem" role="img" aria-label="Gráfico comparando as distribuições Poisson e Binomial Negativa"></canvas>
+              <figcaption>Mesma média, dispersões diferentes: Poisson em creme, Binomial Negativa em azul.</figcaption>
+            </figure>
+            <h2>Sobredispersão em modelos de contagem</h2>
+            <p class="suave">Trabalho de Modelagem Estatística, 2025.1</p>
+            <p>Comparação entre modelos Poisson, Binomial Negativa e Poisson Inflado de Zeros nos dados <em>RecreationDemand</em>, com teste formal de sobredispersão e análise do excesso de zeros.</p>
               <ul class="arquivos">
                 <li><a href="projetos/Modelagem_Estatística___Trabalho.pdf">Relatório</a></li>
-                <li><a href="https://github.com/maxbiostat/stats_modelling/blob/master/notas/StatMod2025_sobredispersao.pdf" target="_blank" rel="noopener">Descrição do trabalho</a></li>
+                <li><a href="https://github.com/maxbiostat/stats_modelling/blob/master/notas/StatMod2025_sobredispersao.pdf" target="_blank" rel="noopener">Enunciado</a></li>
               </ul>
-            </div>
-          </li>
+          </article>
 
-          <li class="linha">
-            <a class="linha-capa" href="projetos/Trabalho_AL.pdf" tabindex="-1" aria-hidden="true">
-              <img src="capas/clusterizacao.jpg" alt="" width="400" height="566" loading="lazy">
-            </a>
-            <div class="linha-corpo">
-              <h2>Clusterização de Textos</h2>
-              <p class="suave">Trabalho de Álgebra Linear, 2023.2</p>
-              <p>Agrupamento automático de textos por tema com técnicas de Processamento de Linguagem Natural, sem categorias predefinidas. Os grupos são formados por semelhança textual e depois comparados às categorias conhecidas para avaliar o método.</p>
+          <article>
+            <figure>
+              <canvas data-desenho="grupos" role="img" aria-label="Pontos no espaço reunidos em quatro grupos"></canvas>
+              <figcaption>Ilustração com pontos simulados: a projeção num plano revela os grupos.</figcaption>
+            </figure>
+            <h2>Clusterização de Textos</h2>
+            <p class="suave">Trabalho de Álgebra Linear, 2023.2</p>
+            <p>Agrupamento de textos por tema, sem categorias predefinidas. Cada texto vira um vetor, a decomposição em valores singulares reduz a dimensão e os grupos aparecem por semelhança.</p>
               <ul class="arquivos">
                 <li><a href="projetos/Trabalho_AL.pdf">Relatório</a></li>
               </ul>
-            </div>
-          </li>
+          </article>
+        </div>
 
-          <li class="linha">
-            <p class="linha-lado">Código aberto no GitHub</p>
-            <div class="linha-corpo">
-              <h2>Um jogo em Python com orientação a objetos</h2>
-              <p class="suave">Trabalho de Linguagens de Programação, 2023.2</p>
-              <ul class="arquivos">
-                <li><a href="https://github.com/Jeann-Rocha/TRAB-A2-LP" target="_blank" rel="noopener">Repositório</a></li>
-              </ul>
-            </div>
-          </li>
-        </ul>
+        <article class="projeto-extra">
+          <div>
+            <h2>Um jogo em Python com orientação a objetos</h2>
+            <p class="suave">Trabalho de Linguagens de Programação, 2023.2</p>
+          </div>
+          <p><a href="https://github.com/Jeann-Rocha/TRAB-A2-LP" target="_blank" rel="noopener">Ver o repositório</a></p>
+        </article>
       </div>
     </section>
   </main>

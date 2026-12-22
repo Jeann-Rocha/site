@@ -243,6 +243,22 @@ body::before {
   border-radius: 50%;
 }
 
+/* Retrato em linhas (retrato.js): ocupa a mesma âncora, maior que a foto */
+.hero-photo.com-retrato {
+  --figura-escala: 1.4;
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 4 / 5;
+}
+
+.com-retrato img { display: none; }
+
+.com-retrato canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .pagina-abertura {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -437,17 +453,103 @@ body::before {
   padding: 0.35rem 0;
 }
 
-dd > .arquivos { margin-top: -0.35rem; }
+/* ============================================================
+   PROJETOS (figuras desenhadas por projetos.js)
+   ============================================================ */
+.projeto-principal canvas,
+.projetos-trio canvas {
+  display: block;
+  width: 100%;
+  background: rgba(5, 19, 54, 0.72);
+  border-radius: 3px;
+}
+
+.projeto-principal canvas { height: clamp(240px, 36vw, 430px); }
+.projetos-trio canvas { aspect-ratio: 1 / 0.86; }
+
+figcaption {
+  margin-top: 0.6rem;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--tinta-suave);
+}
+
+.projeto-principal h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 0.6rem; }
+
+.projeto-texto {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 3rem;
+  margin-top: 2rem;
+}
+
+.projetos-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 2.5rem;
+  margin-top: 6rem;
+}
+
+.projetos-trio h2 { font-size: 1.6rem; margin: 1.5rem 0 0.3rem; }
+.projetos-trio .suave { margin-bottom: 0.75rem; }
+
+.projeto-texto .arquivos,
+.projetos-trio .arquivos { margin-top: 0.75rem; }
+
+.suave { color: var(--tinta-suave); }
+
+.projeto-extra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem 3rem;
+  margin-top: 5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--fio);
+}
+
+.projeto-extra h2 { font-size: 1.6rem; margin-bottom: 0.3rem; }
 
 /* ============================================================
-   CONTATO
+   CONTATO (uma única composição, da altura da tela)
    ============================================================ */
-.contato-email {
-  display: inline-block;
-  font-size: clamp(1.4rem, 4.6vw, 2.9rem);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+.contato {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  min-height: min(calc(100vh - 220px), 760px);
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
 }
+
+.contato h1 {
+  font-size: clamp(2.7rem, 5.4vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.1rem;
+}
+
+.contato .pagina-figura { max-width: 520px; }
+
+.contato-lista {
+  max-width: 36rem;
+  margin-top: 2.25rem;
+  font-size: 1.35rem;
+}
+
+.contato-lista > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0 1.5rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--fio);
+}
+
+.contato-lista dt { color: var(--tinta-suave); }
+.contato-lista dd { overflow-wrap: anywhere; }
 
 /* ============================================================
    MATERIAIS DAS MONITORIAS
@@ -690,7 +792,9 @@ dd > .arquivos { margin-top: -0.35rem; }
    RESPONSIVO
    ============================================================ */
 @media (max-width: 1000px) {
+  .projetos-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-photo { --figura-escala: 1.7; width: min(100%, 230px); }
+  .hero-photo.com-retrato { --figura-escala: 1.25; width: 100%; }
   .capa { grid-template-columns: 1fr; align-items: start; }
   .capa img { max-width: 10rem; }
 }
@@ -729,6 +833,8 @@ dd > .arquivos { margin-top: -0.35rem; }
     width: 184px;
   }
 
+  .hero-photo.com-retrato { --figura-escala: 1.3; width: 300px; margin-top: -3.5rem; margin-bottom: -4.5rem; }
+
   .pagina-abertura {
     grid-template-columns: 1fr;
     gap: 0;
@@ -752,6 +858,14 @@ dd > .arquivos { margin-top: -0.35rem; }
   .capa { grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; }
 
   .caminhos { grid-template-columns: 1fr; }
+
+  .projeto-texto,
+  .projetos-trio { grid-template-columns: 1fr; }
+  .projetos-trio { margin-top: 4rem; gap: 3.5rem; }
+
+  .contato { grid-template-columns: 1fr; gap: 0; padding-top: 1.5rem; }
+  .contato-lista { font-size: 1.2rem; }
+  .contato-lista > div { grid-template-columns: 6rem minmax(0, 1fr); gap: 0 1rem; }
 
   .linha { grid-template-columns: 1fr; padding: 2.25rem 0; }
   .linha-capa { width: 7.5rem; margin-bottom: 0.5rem; }
