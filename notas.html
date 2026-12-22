@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Notas de estudo — Jeann Rocha</title>
+  <meta name="description" content="Notas de estudo escritas por Jeann Rocha, em PDF.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -11,14 +12,15 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#fbf8f1">
+  <meta name="theme-color" content="#0a2258">
+  <script src="fundo.js" defer></script>
 </head>
-<body id="top">
+<body id="top" data-figura="catenoide">
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">Jeann Rocha</a>
-      <nav class="nav">
+      <nav class="nav" aria-label="Principal">
         <a href="index.html">Início</a>
         <a href="sobre.html">Sobre</a>
         <a href="notas.html" class="active" aria-current="page">Notas</a>
@@ -30,51 +32,58 @@
   </header>
 
   <main>
-    <section class="section">
+    <section class="container pagina-abertura">
+      <div>
+        <h1>Notas de estudo</h1>
+        <p>Anotações que escrevi enquanto estudava, em PDF e livres para consulta.</p>
+      </div>
+      <div class="pagina-figura" data-ancora aria-hidden="true"></div>
+    </section>
+
+    <section class="section conteudo">
       <div class="container">
-        <h2 class="section-title">Notas de estudo</h2>
-        <p class="section-sub">Anotações que escrevi.</p>
-
-        <ul class="note-list">
-          <li class="note">
-            <div class="note-head">
-              <h3 class="note-title">Teoria da Medida</h3>
-              <span class="note-date">2026</span>
+        <ul class="linhas">
+          <li class="linha">
+            <a class="linha-capa" href="notas/Teoria_da_Medida.pdf" tabindex="-1" aria-hidden="true">
+              <img src="capas/teoria-da-medida.jpg" alt="" width="400" height="566" loading="lazy">
+            </a>
+            <div class="linha-corpo">
+              <h2>Teoria da Medida</h2>
+              <p class="suave">2026, 101 páginas, com Gabriel Matos</p>
+              <p>Funções mensuráveis, medidas, integral, funções integráveis, espaços <em>L<sup>p</sup></em>, modos de convergência, geração de medidas, medida produto e probabilidade.</p>
+              <ul class="arquivos">
+                <li><a href="notas/Teoria_da_Medida.pdf">Abrir PDF</a></li>
+              </ul>
             </div>
-            <p class="note-desc">Funções Mensuráveis ⋅ Medidas ⋅ Integral ⋅ Funções Integráveis ⋅ Espaços Lp ⋅
-              Modos de Convergência ⋅ Geração de Medidas ⋅ Medida Produto ⋅ Probabilidade</p>
-            <p class="note-links">
-              <a href="notas/Teoria_da_Medida.pdf">PDF</a>
-            </p>
           </li>
 
-          <li class="note">
-            <div class="note-head">
-              <h3 class="note-title">Álgebra</h3>
-              <span class="note-date">2026</span>
+          <li class="linha">
+            <a class="linha-capa" href="notas/Álgebra.pdf" tabindex="-1" aria-hidden="true">
+              <img src="capas/algebra.jpg" alt="" width="400" height="566" loading="lazy">
+            </a>
+            <div class="linha-corpo">
+              <h2>Álgebra</h2>
+              <p class="suave">2026, 54 páginas</p>
+              <p>Teoria de grupos, de anéis e de corpos.</p>
+              <ul class="arquivos">
+                <li><a href="notas/Álgebra.pdf">Abrir PDF</a></li>
+              </ul>
             </div>
-            <p class="note-desc">Teoria de Grupos ⋅ Teoria de Aneis ⋅ Teoria de Corpos</p>
-            <p class="note-links">
-              <a href="notas/Álgebra.pdf">PDF</a>
-            </p>
           </li>
 
-          <li class="note">
-            <div class="note-head">
-              <h3 class="note-title">Análise Complexa</h3>
-              <span class="note-date">2026</span>
+          <li class="linha">
+            <a class="linha-capa" href="notas/Analise_Complexa.pdf" tabindex="-1" aria-hidden="true">
+              <img src="capas/analise-complexa.jpg" alt="" width="400" height="566" loading="lazy">
+            </a>
+            <div class="linha-corpo">
+              <h2>Análise Complexa</h2>
+              <p class="suave">2026, 45 páginas</p>
+              <p>Funções de uma variável complexa, séries de potências, aplicações conformes, integração ao longo de curvas, homotopia de caminhos, funções holomorfas num disco, singularidades, índice de um ponto relativo a um caminho fechado e a esfera de Riemann.</p>
+              <p class="suave">Transcrição e adaptação das anotações do professor Cesar Camacho.</p>
+              <ul class="arquivos">
+                <li><a href="notas/Analise_Complexa.pdf">Abrir PDF</a></li>
+              </ul>
             </div>
-            <p class="note-desc">Funções de uma variável complexa ⋅ Série de potências
-              ⋅ Aplicações conformes ⋅ Integração ao longo de curvas ⋅ Homotopia de caminhos
-              ⋅ Funções holomorfas num disco ⋅ Singularidades de uma função holomorfa
-              ⋅ O índice de um ponto relativo a um caminho fechado ⋅ A esfera de Riemann</p>
-            <p class="note-links">
-              <a href="notas/Analise_Complexa.pdf">PDF</a>
-            </p>
-            <p class="note-observation">
-              Essas anotações consistem em transcrições e adaptações das anotações
-              do professor Cesar Camacho.
-            </p>
           </li>
         </ul>
       </div>
@@ -83,8 +92,14 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 Jeann Rocha</p>
-      <p class="footer-note"><a href="#top">Voltar ao topo ↑</a></p>
+      <div class="sobre-fundo">
+        <p>A figura ao fundo é a deformação entre o <strong>catenoide</strong> e o <strong>helicoide</strong>: duas superfícies mínimas que se transformam uma na outra sem esticar.</p>
+        <button class="pausar" type="button" data-pausar hidden>Pausar animação</button>
+      </div>
+      <div class="rodape-fim">
+        <p>© 2026 Jeann Rocha</p>
+        <p><a href="#top">Voltar ao topo</a></p>
+      </div>
     </div>
   </footer>
 
