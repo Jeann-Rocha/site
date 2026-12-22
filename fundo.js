@@ -22,30 +22,30 @@
     esfera:    { id: 5, raio: 0.82, inclinacao: 1.15, giro: 0.10 }
   };
 
-  const VERTICE = `
+  // figuras e câmera, em comum com retrato.js
+  const GLSL = `
     precision highp float;
-    attribute vec4 a;            // x: curva em [0,1], y: posição na curva, z: lado, w: paridade
     uniform vec2 uTela, uCentro; // em pixels CSS
-    uniform float uRaio, uTempo, uDe, uPara, uMistura, uInclina, uGiro, uTraco;
+    uniform float uRaio, uTempo, uDe, uPara, uMistura, uInclina, uGiro;
     uniform vec2 uMouse;
-    varying float vLado, vLuz, vFundo, vMeia;
     const float PI = 3.14159265359;
     const float TAU = 6.28318530718;
 
     // Fibras de Hopf em cinco toros encaixados, vistas por projeção estereográfica
-    vec3 hopf(float u, float t) {
+    vec3 hopfEm(float u, float t, float tempo) {
       float k = u * 5.0;
       float eta = 0.24 + 0.17 * floor(k);
-      float phi = fract(k) * TAU + uTempo * 0.10;
+      float phi = fract(k) * TAU + tempo * 0.10;
       float psi = t * TAU;
       vec2 z1 = cos(eta) * vec2(cos(psi + phi), sin(psi + phi));
       vec2 z2 = sin(eta) * vec2(cos(psi), sin(psi));
-      float g = 0.16 * sin(uTempo * 0.17);          // rotação em quatro dimensões
+      float g = 0.16 * sin(tempo * 0.17);          // rotação em quatro dimensões
       float x = z1.x * cos(g) - z2.y * sin(g);
       float w = z1.x * sin(g) + z2.y * cos(g);
       vec3 p = vec3(x, z1.y, z2.x) / (1.0 - w);
       return p / (1.0 + 0.16 * length(p)) * 0.60;
     }
+    vec3 hopf(float u, float t) { return hopfEm(u, t, uTempo); }
     vec3 mobius(float u, float t, float par) {
       float w = u * 2.0 - 1.0, s = t * TAU;
       if (par > 0.5) { s = u * TAU; w = t * 2.0 - 1.0; }
@@ -100,11 +100,7 @@
       if (f < 4.5) return klein(u, t, par);
       return esfera(u, t);
     }
-    vec3 ponto(float t) {
-      // cada curva começa a se deformar num instante um pouco diferente
-      float m = smoothstep(0.0, 1.0, clamp(uMistura * 1.5 - a.x * 0.5, 0.0, 1.0));
-      vec3 p = figura(uPara, a.x, t, a.w);
-      if (m < 1.0) p = mix(figura(uDe, a.x, t, a.w), p, m);
+    vec3 girar(vec3 p) {
       float cz = cos(uGiro + uMouse.x), sz = sin(uGiro + uMouse.x);
       p.xy = mat2(cz, sz, -sz, cz) * p.xy;
       float i = uInclina + uMouse.y, ci = cos(i), si = sin(i);
@@ -112,6 +108,19 @@
     }
     vec2 tela(vec3 p) {
       return uCentro + uRaio * p.xy * (3.6 / (3.6 - p.z));
+    }
+  `;
+
+  const VERTICE = GLSL + `
+    attribute vec4 a;            // x: curva em [0,1], y: posição na curva, z: lado, w: paridade
+    uniform float uTraco;
+    varying float vLado, vLuz, vFundo, vMeia;
+    vec3 ponto(float t) {
+      // cada curva começa a se deformar num instante um pouco diferente
+      float m = smoothstep(0.0, 1.0, clamp(uMistura * 1.5 - a.x * 0.5, 0.0, 1.0));
+      vec3 p = figura(uPara, a.x, t, a.w);
+      if (m < 1.0) p = mix(figura(uDe, a.x, t, a.w), p, m);
+      return girar(p);
     }
     void main() {
       vec3 p = ponto(a.y);
@@ -161,26 +170,33 @@
   const gl = tela.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
   if (!gl) return; // sem WebGL fica o azul do CSS
 
-  function compilar(tipo, fonte) {
-    const s = gl.createShader(tipo);
-    gl.shaderSource(s, fonte);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    return s;
+  const COMUNS = ['uTela', 'uCentro', 'uRaio', 'uTempo', 'uDe', 'uPara', 'uMistura', 'uInclina', 'uGiro', 'uMouse'];
+
+  function criarPrograma(vertice, fragmento, nomes) {
+    const prog = gl.createProgram();
+    [[gl.VERTEX_SHADER, vertice], [gl.FRAGMENT_SHADER, fragmento]].forEach(function (par) {
+      const s = gl.createShader(par[0]);
+      gl.shaderSource(s, par[1]);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(prog, s);
+    });
+    gl.bindAttribLocation(prog, 0, 'a');
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    const uni = {};
+    COMUNS.concat(nomes).forEach(function (n) { uni[n] = gl.getUniformLocation(prog, n); });
+    return { prog: prog, uni: uni };
   }
 
   const estreita = Math.min(window.innerWidth, window.innerHeight) < 700;
   const CURVAS = estreita ? 60 : 90;
   const PASSOS = estreita ? 130 : 180;
-  let uni, indices;
+  let linhas, vertices, elementos, indices;
+  const camadas = []; // desenhos extras sobre a figura (retrato.js)
 
   function preparar() {
-    const prog = gl.createProgram();
-    gl.attachShader(prog, compilar(gl.VERTEX_SHADER, VERTICE));
-    gl.attachShader(prog, compilar(gl.FRAGMENT_SHADER, FRAGMENTO));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-    gl.useProgram(prog);
+    linhas = criarPrograma(VERTICE, FRAGMENTO, ['uTraco', 'uForca']);
 
     const v = [], ix = [];
     for (let i = 0; i < CURVAS; i++) {
@@ -191,19 +207,15 @@
       }
     }
     indices = ix.length;
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    vertices = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vertices);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    elementos = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, elementos);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
-    const a = gl.getAttribLocation(prog, 'a');
-    gl.enableVertexAttribArray(a);
-    gl.vertexAttribPointer(a, 4, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(0);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-    uni = {};
-    ['uTela', 'uCentro', 'uRaio', 'uTempo', 'uDe', 'uPara', 'uMistura', 'uInclina', 'uGiro',
-      'uTraco', 'uMouse', 'uForca'].forEach(function (n) { uni[n] = gl.getUniformLocation(prog, n); });
   }
 
   try { preparar(); } catch (e) { console.warn('Fundo animado indisponível:', e); return; }
@@ -246,21 +258,31 @@
       cy = entre(ay, altura * 0.52, s);
       raio = entre(ar, Math.max(largura, altura) * 0.36, s);
     }
-    gl.uniform2f(uni.uTela, largura, altura);
-    gl.uniform2f(uni.uCentro, cx, cy);
-    gl.uniform1f(uni.uRaio, raio * entre(anterior.raio, atual.raio, m));
-    gl.uniform1f(uni.uTempo, tempo);
-    gl.uniform1f(uni.uDe, anterior.id);
-    gl.uniform1f(uni.uPara, atual.id);
-    gl.uniform1f(uni.uMistura, mistura);
-    gl.uniform1f(uni.uInclina, entre(anterior.inclinacao, atual.inclinacao, m));
-    gl.uniform1f(uni.uGiro, giro);
-    gl.uniform1f(uni.uTraco, largura > 900 ? 0.8 : 0.6);
-    gl.uniform2f(uni.uMouse, mouse.x, mouse.y);
-    gl.uniform1f(uni.uForca, entre(1, 0.6, rolagem));
+    // aplica posição, câmera e tempo da figura a um programa
+    function usar(p) {
+      const uni = p.uni;
+      gl.useProgram(p.prog);
+      gl.uniform2f(uni.uTela, largura, altura);
+      gl.uniform2f(uni.uCentro, cx, cy);
+      gl.uniform1f(uni.uRaio, raio * entre(anterior.raio, atual.raio, m));
+      gl.uniform1f(uni.uTempo, tempo);
+      gl.uniform1f(uni.uDe, anterior.id);
+      gl.uniform1f(uni.uPara, atual.id);
+      gl.uniform1f(uni.uMistura, mistura);
+      gl.uniform1f(uni.uInclina, entre(anterior.inclinacao, atual.inclinacao, m));
+      gl.uniform1f(uni.uGiro, giro);
+      gl.uniform2f(uni.uMouse, mouse.x, mouse.y);
+    }
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
+    usar(linhas);
+    gl.uniform1f(linhas.uni.uTraco, largura > 900 ? 0.8 : 0.6);
+    gl.uniform1f(linhas.uni.uForca, entre(1, 0.6, rolagem));
+    gl.bindBuffer(gl.ARRAY_BUFFER, vertices);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, elementos);
+    gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
     gl.drawElements(gl.TRIANGLES, indices, gl.UNSIGNED_SHORT, 0);
+    camadas.forEach(function (c) { c.desenhar(usar, tela.width / largura, pausado); });
   }
 
   function passo(agora) {
@@ -282,7 +304,7 @@
   }
 
   function atualizarBotao() {
-    // as outras animações da página (retrato.js, projetos.js) seguem este estado
+    // as outras animações da página (projetos.js) seguem este estado
     document.documentElement.toggleAttribute('data-pausado', pausado);
     document.dispatchEvent(new Event('fundo:pausa'));
     if (!botao) return;
@@ -315,7 +337,16 @@
     gravar('giro', giro.toFixed(4));
   });
   tela.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
-  tela.addEventListener('webglcontextrestored', function () { preparar(); medir(); pedir(); });
+  tela.addEventListener('webglcontextrestored', function () {
+    preparar();
+    camadas.forEach(function (c) { c.preparar(); });
+    medir(); pedir();
+  });
+
+  window.fundo = {
+    gl: gl, GLSL: GLSL, criarPrograma: criarPrograma,
+    adicionar: function (c) { c.preparar(); camadas.push(c); pedir(); }
+  };
 
   medir();
   atualizarBotao();

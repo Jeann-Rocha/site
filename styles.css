@@ -230,34 +230,19 @@ body::before {
 }
 
 .hero-photo {
-  --figura-escala: 2.15;
-  width: min(100%, 270px);
-  aspect-ratio: 1;
+  --figura-escala: 1.2;
+  width: min(100%, 540px);
+  aspect-ratio: 795 / 874;
   margin: 0 auto;
 }
 
 .hero-photo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
 }
 
-/* Retrato em linhas (retrato.js): ocupa a mesma âncora, maior que a foto */
-.hero-photo.com-retrato {
-  --figura-escala: 1.4;
-  position: relative;
-  width: min(100%, 480px);
-  aspect-ratio: 4 / 5;
-}
-
-.com-retrato img { display: none; }
-
-.com-retrato canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
+/* Depois que retrato.js desenha os pontos, a versão fixa só guarda o lugar */
+.hero-photo.em-pontos img { opacity: 0; }
 
 .pagina-abertura {
   display: grid;
@@ -793,8 +778,7 @@ figcaption {
    ============================================================ */
 @media (max-width: 1000px) {
   .projetos-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-photo { --figura-escala: 1.7; width: min(100%, 230px); }
-  .hero-photo.com-retrato { --figura-escala: 1.25; width: 100%; }
+  .hero-photo { --figura-escala: 1.2; }
   .capa { grid-template-columns: 1fr; align-items: start; }
   .capa img { max-width: 10rem; }
 }
@@ -828,12 +812,12 @@ figcaption {
   }
 
   .hero-photo {
-    --figura-escala: 1.95;
+    --figura-escala: 1.15;
     order: -1;
-    width: 184px;
+    width: min(100%, 340px);
+    margin-top: -4rem;
+    margin-bottom: -4.5rem;
   }
-
-  .hero-photo.com-retrato { --figura-escala: 1.3; width: 300px; margin-top: -3.5rem; margin-bottom: -4.5rem; }
 
   .pagina-abertura {
     grid-template-columns: 1fr;
