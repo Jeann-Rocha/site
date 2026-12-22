@@ -231,6 +231,7 @@ body::before {
 
 .hero-photo {
   --figura-escala: 1.2;
+  --figura-altura: 0.4; /* centro da figura na altura do rosto */
   width: min(100%, 540px);
   aspect-ratio: 795 / 874;
   margin: 0 auto;

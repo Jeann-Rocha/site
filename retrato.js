@@ -28,6 +28,15 @@
       float inicio = (1.0 - h.y) * 0.50 + a * 0.22;
       return smoothstep(inicio, inicio + 0.28, uDescida);
     }
+    uniform vec2 uGrade;          // colunas e linhas de pixels
+    // média da área de um pixel do retrato, com mais contraste
+    vec3 amostra(vec2 h) {
+      vec2 d = 0.25 / uGrade;
+      vec3 m = 0.25 * (texture2D(uMapa, h + d).rgb + texture2D(uMapa, h - d).rgb
+        + texture2D(uMapa, h + vec2(d.x, -d.y)).rgb + texture2D(uMapa, h + vec2(-d.x, d.y)).rgb);
+      m.r = mix(m.r, smoothstep(0.12, 1.08, m.r), 0.85);
+      return m;
+    }
     vec2 ondular(vec2 h, float s) {
       return s * uCaixa.z * vec2(
         0.030 * sin(h.y * 13.0 - uTempo * 1.1 + h.x * 5.0),
@@ -47,10 +56,10 @@
     varying vec2 v;
     void main() {
       float s = beira(v);
-      vec3 m = texture2D(uMapa, v - ondular(v, s) / uCaixa.zw).rgb;
-      float a = smoothstep(0.4, 0.75, m.g) * (1.0 - smoothstep(0.05, 0.85, s)) * 0.96;
+      vec3 m = amostra((floor(v * uGrade) + 0.5) / uGrade);
+      float a = step(0.5, m.g) * (1.0 - smoothstep(0.05, 0.85, s)) * 0.97;
       a *= 1.0 - smoothstep(0.0, 0.55, solto(v, 0.35));
-      vec3 cor = mix(vec3(0.016, 0.070, 0.225), vec3(0.36, 0.56, 0.94), pow(m.r, 1.4));
+      vec3 cor = mix(vec3(0.010, 0.050, 0.175), vec3(0.13, 0.27, 0.62), m.r);
       gl_FragColor = vec4(cor * a, a);
     }`;
 
@@ -58,20 +67,20 @@
     attribute vec4 a;             // xy: lugar no retrato, zw: sorteio
     uniform float uCelula, uDpr, uDiscreto;
     varying vec4 vCor;
-    varying float vRaio;
+    varying float vRaio, vRedondo;
     void main() {
       gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
       gl_PointSize = 1.0;
-      vCor = vec4(0.0); vRaio = 1.0;
+      vCor = vec4(0.0); vRaio = 1.0; vRedondo = 1.0;
       vec2 h = a.xy;
-      vec3 m = texture2D(uMapa, h).rgb;
+      vec3 m = amostra(h);
       if (m.g < 0.5) return;
 
       float s = beira(h), luz = m.r;
       vec2 casa = uCaixa.xy + h * uCaixa.zw + ondular(h, s);
-      float raio = uCelula * mix(0.16, 0.52, luz);
-      vec3 cor = mix(vec3(0.33, 0.55, 0.98), vec3(0.93, 0.97, 1.0), smoothstep(0.10, 0.95, luz));
-      float alfa = mix(0.62, 1.0, luz) * (1.0 - 0.85 * smoothstep(0.55, 1.0, s) * step(a.z, 0.85));
+      float raio = uCelula * mix(0.20, 0.46, smoothstep(0.0, 0.7, luz));
+      vec3 cor = mix(vec3(0.16, 0.34, 0.80), vec3(0.96, 0.98, 1.0), smoothstep(0.02, 0.98, luz));
+      float alfa = mix(0.70, 1.0, luz) * (1.0 - 0.85 * smoothstep(0.55, 1.0, s) * step(a.z, 0.85));
       vec2 p = casa;
 
       // uma parte pequena das beiras já vive na figura, mesmo no topo da página
@@ -99,6 +108,7 @@
         }
       }
       vCor = vec4(cor, alfa);
+      vRedondo = smoothstep(0.0, 0.35, ida);   // quadrado no retrato, redondo na figura
       vRaio = max(raio, 0.55) * uDpr;
       gl_PointSize = vRaio * 2.0 + 2.0;
       gl_Position = vec4(p.x / uTela.x * 2.0 - 1.0, 1.0 - p.y / uTela.y * 2.0, 0.0, 1.0);
@@ -106,30 +116,31 @@
   const PONTOS_F = `
     precision highp float;
     varying vec4 vCor;
-    varying float vRaio;
+    varying float vRaio, vRedondo;
     void main() {
-      float d = length(gl_PointCoord - 0.5) * (vRaio * 2.0 + 2.0);
+      vec2 c = abs(gl_PointCoord - 0.5) * (vRaio * 2.0 + 2.0);
+      float d = mix(max(c.x, c.y), length(c), vRedondo);
       float a = vCor.a * (1.0 - smoothstep(vRaio - 0.6, vRaio + 0.6, d));
       gl_FragColor = vec4(vCor.rgb * a, a);
     }`;
 
   const mapa = new Image();
-  const COLUNAS = window.innerWidth < 780 ? 120 : 165;
+  const COLUNAS = window.innerWidth < 780 ? 92 : 116;
   let corpo, pontos, quadro, grade, textura, total;
 
   function preparar() {
-    const nomes = ['uMapa', 'uCaixa', 'uCelula', 'uDpr', 'uDescida', 'uDiscreto'];
+    const nomes = ['uMapa', 'uCaixa', 'uCelula', 'uDpr', 'uDescida', 'uDiscreto', 'uGrade'];
     corpo = fundo.criarPrograma(CORPO_V, CORPO_F, nomes);
     pontos = fundo.criarPrograma(PONTOS_V, PONTOS_F, nomes);
     quadro = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadro);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0]), gl.STATIC_DRAW);
 
-    // retícula em fileiras alternadas
-    const v = [], passoY = 0.866 / COLUNAS * mapa.width / mapa.height;
-    for (let j = 0; j * passoY < 1; j++) {
+    // grade reta de pixels
+    const linhas = Math.round(COLUNAS * mapa.height / mapa.width), v = [];
+    for (let j = 0; j < linhas; j++) {
       for (let i = 0; i < COLUNAS; i++) {
-        v.push((i + (j % 2 ? 0.75 : 0.25)) / COLUNAS, j * passoY, Math.random(), Math.random());
+        v.push((i + 0.5) / COLUNAS, (j + 0.5) / linhas, Math.random(), Math.random());
       }
     }
     total = v.length / 4;
@@ -161,6 +172,7 @@
       gl.uniform4f(uni.uCaixa, r.left, r.top, r.width, r.height);
       gl.uniform1f(uni.uCelula, r.width / COLUNAS);
       gl.uniform1f(uni.uDpr, dpr);
+      gl.uniform2f(uni.uGrade, COLUNAS, Math.round(COLUNAS * mapa.height / mapa.width));
       gl.uniform1f(uni.uDescida, descida);
       // em tela estreita os pontos ficam atrás do texto, então perdem mais força
       gl.uniform1f(uni.uDiscreto, window.innerWidth < 780 ? 0.2 : 0.6);

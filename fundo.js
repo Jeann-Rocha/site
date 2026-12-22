@@ -34,15 +34,13 @@
     // Fibras de Hopf em cinco toros encaixados, vistas por projeção estereográfica
     vec3 hopfEm(float u, float t, float tempo) {
       float k = u * 5.0;
-      float eta = 0.24 + 0.17 * floor(k);
+      float eta = 0.24 + (0.17 + 0.02 * sin(tempo * 0.23)) * floor(k); // os toros respiram
       float phi = fract(k) * TAU + tempo * 0.10;
       float psi = t * TAU;
       vec2 z1 = cos(eta) * vec2(cos(psi + phi), sin(psi + phi));
       vec2 z2 = sin(eta) * vec2(cos(psi), sin(psi));
-      float g = 0.16 * sin(tempo * 0.17);          // rotação em quatro dimensões
-      float x = z1.x * cos(g) - z2.y * sin(g);
-      float w = z1.x * sin(g) + z2.y * cos(g);
-      vec3 p = vec3(x, z1.y, z2.x) / (1.0 - w);
+      // projeção a partir do polo: a figura fica simétrica em torno do centro
+      vec3 p = vec3(z1, z2.x) / (1.0 - z2.y);
       return p / (1.0 + 0.16 * length(p)) * 0.60;
     }
     vec3 hopf(float u, float t) { return hopfEm(u, t, uTempo); }
@@ -251,7 +249,9 @@
     if (ancora) {
       const r = ancora.getBoundingClientRect();
       const escala = parseFloat(getComputedStyle(ancora).getPropertyValue('--figura-escala')) || 1;
-      const ax = r.left + r.width / 2, ay = r.top + r.height / 2, ar = r.width / 2 * escala;
+      const estilo = getComputedStyle(ancora);
+      const alturaCentro = parseFloat(estilo.getPropertyValue('--figura-altura')) || 0.5;
+      const ax = r.left + r.width / 2, ay = r.top + r.height * alturaCentro, ar = r.width / 2 * escala;
       // ao rolar, a figura sai da âncora e fica discreta atrás do conteúdo
       const s = pausado ? 0 : rolagem;
       cx = entre(ax, largura * (largura > 900 ? 0.8 : 0.5), s);
