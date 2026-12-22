@@ -282,6 +282,9 @@
   }
 
   function atualizarBotao() {
+    // as outras animações da página (retrato.js, projetos.js) seguem este estado
+    document.documentElement.toggleAttribute('data-pausado', pausado);
+    document.dispatchEvent(new Event('fundo:pausa'));
     if (!botao) return;
     botao.hidden = false;
     botao.textContent = pausado ? 'Retomar animação' : 'Pausar animação';
