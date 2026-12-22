@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sobre — Jeann Rocha</title>
+  <meta name="description" content="Formação e trajetória de Jeann Rocha.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -11,14 +12,15 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#fbf8f1">
+  <meta name="theme-color" content="#0a2258">
+  <script src="fundo.js" defer></script>
 </head>
-<body id="top">
+<body id="top" data-figura="mobius">
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">Jeann Rocha</a>
-      <nav class="nav">
+      <nav class="nav" aria-label="Principal">
         <a href="index.html">Início</a>
         <a href="sobre.html" class="active" aria-current="page">Sobre</a>
         <a href="notas.html">Notas</a>
@@ -30,38 +32,58 @@
   </header>
 
   <main>
-    <section class="section">
+    <section class="container pagina-abertura">
+      <div>
+        <h1>Sobre mim</h1>
+        <p>Graduado em Matemática Aplicada, faço hoje dois mestrados ao mesmo tempo, um no IMPA e outro na FGV EMAp.</p>
+      </div>
+      <div class="pagina-figura" data-ancora aria-hidden="true"></div>
+    </section>
+
+    <section class="section conteudo sobre">
       <div class="container">
-        <h2 class="section-title">Sobre mim</h2>
-        <p class="section-sub">Um pouco da minha trajetória e interesses.</p>
+        <div class="linhas">
+          <section class="linha">
+            <h2>Formação</h2>
+            <dl class="linha-corpo">
+              <div>
+                <dt>Mestrado em Matemática</dt>
+                <dd>IMPA, em andamento</dd>
+              </div>
+              <div>
+                <dt>Mestrado em Matemática Aplicada e Ciência de Dados</dt>
+                <dd>FGV EMAp, em andamento</dd>
+              </div>
+              <div>
+                <dt>Graduação em Matemática Aplicada</dt>
+                <dd>FGV EMAp, 2023 a 2026</dd>
+              </div>
+              <div>
+                <dt>Ensino médio</dt>
+                <dd>Colégio Fantástico</dd>
+              </div>
+            </dl>
+          </section>
 
-        <div class="grid-cards" style="grid-template-columns: 1fr;">
-          <article class="card">
-            <h3>Formação</h3>
-            <p>
-              Graduando em Matemática pela <u>FGV EMAp</u> (2023–2026).
-              Ensino médio completo em <u>Colégio Fantástico</u>.
-            </p>
-          </article>
+          <section class="linha">
+            <h2>Trajetória</h2>
+            <div class="linha-corpo">
+              <p>Cheguei à matemática universitária com uma trajetória de destaque em olimpíadas.</p>
+              <p>Na graduação, fui monitor em seis semestres seguidos, fiz iniciação científica e
+                participei do programa de mentoria. Os <a href="monitorias.html">materiais das monitorias</a>
+                e os <a href="projetos.html">projetos</a> estão neste site.</p>
+            </div>
+          </section>
 
-          <article class="card">
-            <h3>Interesses de pesquisa</h3>
-            <p>
-              Análise, probabilidade e topologia, com interesse especial em movimento browniano, cálculo estocástico e cálculo funcional de Itô.
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Habilidades</h3>
-            <p>
-              LaTeX, Python, C, C++, R, Matlab, Julia
-            </p>
-            <p class="note-observation">
-              Na minha opinião, em tempos de Inteligência Artificial, saber programar tem cada vez
-              mais se tornado um gosto pessoal do que algo necessário. Isto não é uma crítica, apenas
-              um comentário! 
-            </p>
-          </article>
+          <section class="linha">
+            <h2>Programação</h2>
+            <div class="linha-corpo">
+              <p>LaTeX, Python, C, C++, R, Matlab e Julia.</p>
+              <p class="suave">Na minha opinião, em tempos de Inteligência Artificial, saber programar
+                tem se tornado cada vez mais um gosto pessoal do que uma necessidade. Não é uma
+                crítica, apenas um comentário!</p>
+            </div>
+          </section>
         </div>
       </div>
     </section>
@@ -69,8 +91,14 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 Jeann Rocha</p>
-      <p class="footer-note"><a href="#top">Voltar ao topo ↑</a></p>
+      <div class="sobre-fundo">
+        <p>A figura ao fundo é uma <strong>faixa de Möbius</strong>: uma superfície com um lado só e uma única borda.</p>
+        <button class="pausar" type="button" data-pausar hidden>Pausar animação</button>
+      </div>
+      <div class="rodape-fim">
+        <p>© 2026 Jeann Rocha</p>
+        <p><a href="#top">Voltar ao topo</a></p>
+      </div>
     </div>
   </footer>
 
