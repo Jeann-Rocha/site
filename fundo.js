@@ -226,6 +226,7 @@
   let giro = parseFloat(ler('giro')) || 0;
   let mistura = pausado || anterior === atual ? 1 : 0;
   let ultimo = 0, quadro = 0;
+  let descansando = false; // no leitor de PDF, a figura para depois de se formar
   let largura = 0, altura = 0;
   const mouse = { x: 0, y: 0, ax: 0, ay: 0 };
 
@@ -297,7 +298,7 @@
       mouse.y += (mouse.ay - mouse.y) * Math.min(1, dt * 3);
     }
     desenhar();
-    if (!pausado) pedir();
+    if (!pausado && !(descansando && mistura === 1)) pedir();
   }
   function pedir() {
     if (!quadro && !document.hidden) quadro = requestAnimationFrame(passo);
@@ -345,7 +346,8 @@
 
   window.fundo = {
     gl: gl, GLSL: GLSL, criarPrograma: criarPrograma,
-    adicionar: function (c) { c.preparar(); camadas.push(c); pedir(); }
+    adicionar: function (c) { c.preparar(); camadas.push(c); pedir(); },
+    descansar: function () { descansando = true; }
   };
 
   medir();

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Leitor — Jeann Rocha</title>
+  <meta name="description" content="Leitor de PDF do site de Jeann Rocha.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pdfjs/pdf_viewer.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="leitor.css">
+  <link rel="modulepreload" href="pdfjs/pdf.min.mjs">
+  <link rel="resource" type="application/l10n" href="pdfjs/idioma.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0a2258">
+</head>
+<body data-figura="hopf">
+  <!-- A figura do fundo continua a da página de onde a pessoa veio -->
+  <script>
+    try { document.body.dataset.figura = sessionStorage.getItem('fundo.figura') || 'hopf'; } catch (e) { /* sem armazenamento */ }
+  </script>
+  <script src="fundo.js"></script>
+
+  <div class="leitor" id="leitor">
+
+    <header class="leitor-barra">
+      <a class="botao" id="voltar" href="index.html" aria-label="Voltar ao site" title="Voltar ao site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M10.5 6l-6 6 6 6"/></svg></a>
+      <button class="botao" type="button" data-acao="painel" aria-label="Páginas e sumário" title="Páginas e sumário" aria-expanded="false" aria-controls="painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9.5 5v14"/></svg></button>
+      <h1 id="titulo">Leitor</h1>
+      <div class="leitor-acoes">
+        <button class="botao" type="button" data-acao="buscar" aria-label="Buscar no documento" title="Buscar no documento" aria-expanded="false" aria-controls="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM15 15l5 5"/></svg></button>
+        <button class="botao so-larga" type="button" data-acao="azul" aria-label="Páginas em azul" title="Páginas em azul" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16z"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+        <button class="botao so-larga" type="button" data-acao="imprimir" aria-label="Imprimir" title="Imprimir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4.5V9h15v8H17M7 14h10v6H7z"/></svg></button>
+        <button class="botao so-larga" type="button" data-acao="baixar" aria-label="Baixar" title="Baixar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></button>
+        <button class="botao" type="button" data-acao="cheia" aria-label="Tela cheia" title="Tela cheia (F)">
+          <span class="icone-entrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></span><span class="icone-sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></span>
+        </button>
+        <button class="botao" type="button" data-acao="menu" aria-label="Mais opções" title="Mais opções" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="grosso"><path d="M12 5.5v.01M12 12v.01M12 18.5v.01"/></svg></button>
+      </div>
+    </header>
+
+    <div class="leitor-controles" role="group" aria-label="Página e zoom">
+      <button class="botao" type="button" data-acao="anterior" aria-label="Página anterior" title="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.5l6-6 6 6"/></svg></button>
+      <label class="pagina-campo"><span class="so-leitor-de-tela">Página</span><input id="pagina" type="text" inputmode="numeric" autocomplete="off" value="1"></label>
+      <span class="pagina-total">de <span id="total">–</span></span>
+      <button class="botao" type="button" data-acao="proxima" aria-label="Próxima página" title="Próxima página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+      <span class="separador"></span>
+      <button class="botao" type="button" data-acao="menos" aria-label="Diminuir" title="Diminuir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+      <span class="zoom">
+        <span id="zoom-texto" aria-hidden="true">100%</span>
+        <select id="zoom" aria-label="Zoom" title="Zoom">
+          <option value="atual" hidden>100%</option>
+          <option value="auto">Automático</option>
+          <option value="page-width">Ajustar à largura</option>
+          <option value="page-fit">Página inteira</option>
+          <option value="0.5">50%</option>
+          <option value="0.75">75%</option>
+          <option value="1">100%</option>
+          <option value="1.25">125%</option>
+          <option value="1.5">150%</option>
+          <option value="2">200%</option>
+          <option value="3">300%</option>
+          <option value="4">400%</option>
+        </select>
+      </span>
+      <button class="botao" type="button" data-acao="aumentar" aria-label="Aumentar" title="Aumentar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+    </div>
+
+    <form class="leitor-busca flutuante" id="busca" role="search" hidden>
+      <input id="busca-texto" type="search" placeholder="Buscar no documento" aria-label="Buscar no documento" autocomplete="off" spellcheck="false">
+      <span id="busca-conta" role="status"></span>
+      <button class="botao" type="button" data-acao="busca-anterior" aria-label="Ocorrência anterior" title="Ocorrência anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.5l6-6 6 6"/></svg></button>
+      <button class="botao" type="button" data-acao="busca-proxima" aria-label="Próxima ocorrência" title="Próxima ocorrência"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+      <button class="botao" type="button" data-acao="busca-fechar" aria-label="Fechar busca" title="Fechar busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </form>
+
+    <div class="leitor-menu flutuante" id="menu" hidden>
+      <button type="button" data-acao="azul" class="so-estreita" aria-pressed="false">Páginas em azul</button>
+      <button type="button" data-acao="duas" class="so-larga" aria-pressed="false">Duas páginas lado a lado</button>
+      <button type="button" data-acao="girar">Girar</button>
+      <button type="button" data-acao="imprimir" class="so-estreita">Imprimir</button>
+      <button type="button" data-acao="baixar" class="so-estreita">Baixar</button>
+      <a id="original" href="index.html" target="_blank" rel="noopener">Abrir no leitor do navegador</a>
+    </div>
+
+    <aside class="leitor-painel" id="painel" aria-label="Navegação do documento" hidden>
+      <div class="painel-abas" role="tablist">
+        <button type="button" role="tab" id="aba-paginas" data-aba="paginas" aria-controls="lista-paginas" aria-selected="true">Páginas</button>
+        <button type="button" role="tab" id="aba-sumario" data-aba="sumario" aria-controls="lista-sumario" aria-selected="false" hidden>Sumário</button>
+      </div>
+      <div class="painel-lista miniaturas" id="lista-paginas" role="tabpanel" aria-labelledby="aba-paginas"></div>
+      <div class="painel-lista sumario" id="lista-sumario" role="tabpanel" aria-labelledby="aba-sumario" hidden></div>
+    </aside>
+
+    <main class="leitor-area">
+      <div class="leitor-rolagem" id="rolagem" tabindex="0" aria-label="Documento">
+        <div id="paginas" class="pdfViewer"></div>
+      </div>
+      <div class="leitor-aviso" id="aviso" role="status"><p>Abrindo…</p><progress max="1"></progress></div>
+      <button class="leitor-retorno" id="retorno" type="button" hidden></button>
+    </main>
+
+  </div>
+
+  <script src="leitor.js" type="module"></script>
+</body>
+</html>
