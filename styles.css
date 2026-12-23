@@ -486,29 +486,7 @@ figcaption {
 
 .suave { color: var(--tinta-suave); }
 
-/* Projeto apresentado pela capa do livro */
-.projeto-capa {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
-  gap: 2rem 3.5rem;
-  align-items: center;
-  margin-top: 7rem;
-}
-
-.projeto-capa img {
-  width: 100%;
-  height: auto;
-  border-radius: 3px;
-  box-shadow: 0 10px 28px rgba(2, 10, 34, 0.45);
-  transition: transform 0.25s ease-out;
-}
-
-.projeto-capa-imagem:hover img { transform: translateY(-5px); }
-
-.projeto-capa h2,
 .rap h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 0.6rem; }
-
-.projeto-capa p { max-width: 38rem; margin-bottom: 0.75rem; }
 
 /* Rap em quatro partes: uma leva à outra (tocador montado por rap.js) */
 .rap {
@@ -970,12 +948,10 @@ figcaption {
   .projetos-trio { grid-template-columns: 1fr; }
   .projetos-trio { margin-top: 4rem; gap: 3.5rem; }
 
-  .projeto-capa { grid-template-columns: 1fr; margin-top: 4.5rem; }
-  .projeto-capa-imagem { width: min(100%, 17rem); }
-
   .rap { margin-top: 4.5rem; scroll-margin-top: 1.5rem; }
   .rap-partes { grid-template-columns: 1fr; }
-  .rap-partes li + li::before {
+  .rap-partes li + li::before,
+  .rap-partes li:nth-child(3)::before {
     top: calc(var(--vao) / -2);
     left: 50%;
     transform: translate(-50%, -50%) rotate(90deg);
