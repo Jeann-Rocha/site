@@ -310,7 +310,7 @@
     document.dispatchEvent(new Event('fundo:pausa'));
     if (!botao) return;
     botao.hidden = false;
-    botao.textContent = pausado ? 'Retomar animação' : 'Pausar animação';
+    botao.textContent = window.idioma.t(pausado ? 'Retomar animação' : 'Pausar animação');
   }
   if (botao) {
     botao.addEventListener('click', function () {
