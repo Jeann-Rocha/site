@@ -91,8 +91,8 @@
     'Na minha opinião, em tempos de Inteligência Artificial, saber programar tem se tornado cada vez mais um gosto pessoal do que uma necessidade. Não é uma crítica, apenas um comentário!':
       'In my opinion, in times of Artificial Intelligence, knowing how to program is becoming more a matter of personal taste than a necessity. That is not a criticism, just a remark!',
     'Fora da matemática': 'Outside mathematics',
-    'Apesar da paixão pela matemática, nem tudo é teorema: escrevo poemas, pratico esportes, jogo com os amigos e toco violão. Também gosto de desenhar e de fazer trocadilhos (quando reclamam deles, eu saio pela <a href="tangentes.html">tangente</a>).':
-      'Despite my passion for mathematics, not everything is a theorem: I write poems, play sports, game with friends and play the guitar. I also like drawing and making puns (when people complain about them, I go off on a <a href="tangentes.html">tangent</a>).',
+    'Apesar da paixão pela matemática, nem tudo é teorema: escrevo poemas, pratico esportes, jogo com os amigos, toco violão, gosto de desenhar e de fazer trocadilhos, para o desespero dos meus amigos.':
+      'Despite my passion for mathematics, not everything is a theorem: I write poems, play sports, game with friends, play the guitar, and enjoy drawing and making puns, to the despair of my friends.',
     'Às vezes as coisas se misturam, e foi assim que eu fiz um <a href="tangentes.html#rap">RAP DE ANÁLISE!!!</a>':
       'Sometimes things mix, and that is how I made an <a href="tangentes.html#rap">ANALYSIS RAP!!!</a>',
 
@@ -156,7 +156,7 @@
     'Simulado para o 1º Teste': 'Practice for Test 1',
     'Simulado para o 2º Teste': 'Practice for Test 2',
 
-    // ---------- listas em texto (viewer.html) ----------
+    // ---------- listas e poemas em texto (viewer.html) ----------
     'Visualizador — Jeann Rocha': 'Viewer — Jeann Rocha',
     'Listas das monitorias de Jeann Rocha.': 'Problem sets from the courses Jeann Rocha assisted.',
     'Voltar às monitorias': 'Back to teaching',
@@ -208,22 +208,15 @@
     // ---------- tangentes ----------
     'Tangentes — Jeann Rocha': 'Tangents — Jeann Rocha',
     'O que Jeann Rocha faz além da matemática: poemas e o RAP de Análise.': 'What Jeann Rocha does besides mathematics: poems and the Analysis RAP.',
-    'A tangente toca a curva num ponto e segue o próprio caminho. Aqui fica o que eu faço além da matemática: por enquanto, um poema e um rap.':
-      'A tangent touches the curve at one point and goes its own way. Here is what I do besides mathematics: for now, a poem and a rap.',
+    'A tangente toca a curva num ponto e segue o próprio caminho. Aqui fica o que eu faço além da matemática.':
+      'A tangent touches the curve at one point and goes its own way. Here is what I do besides mathematics.',
     'A Estrela': 'The Star',
-    'Poema': 'Poem',
-    'De repente vi uma estrela<br> Uma estrela ali no mar<br> Mas aos poucos eu me afastava<br> E ela continuava lá.':
-      'Suddenly I saw a star<br> A star out on the sea<br> But slowly I was drifting off<br> And there it still would be.',
-    'Gritei em desespero<br> Pois caía sem parar<br> E via aquela estrela<br> Ela continuava lá.':
-      'I cried out in despair<br> For I fell endlessly<br> And I could see that star<br> There it still would be.',
-    'E aos poucos escurecia<br> E a estrela a se apagar<br> A um simples piscar de olhos<br> Ela não estava mais lá.':
-      'And slowly it was growing dark<br> The star was fading from me<br> In the simple blink of an eye<br> It was no longer there to see.',
-    'Não sabia o que era isso<br> Sentia a pressão aumentar<br> Foi aí que percebi<br> Eu estava a me afogar...':
-      'I did not know what this was<br> I felt the pressure on me<br> It was then I realized<br> I was drowning in the sea...',
+    'Poemas': 'Poems',
+    'Voltar a Tangentes': 'Back to Tangents',
     'RAP de Análise': 'Analysis RAP',
     'Projeto independente, feito só por mim': 'Independent project, made entirely by me',
-    'Um rap sobre Análise Real, em quatro partes. Levei 3 horas para compor.':
-      'A rap about Real Analysis, in four parts and in Portuguese. It took me 3 hours to write.',
+    'Um rap sobre Análise Real, em quatro partes.':
+      'A rap about Real Analysis, in four parts and in Portuguese.',
     'Observação: a voz não é a minha (por enquanto).': 'Note: the voice is not mine (for now).',
     'Ouvir': 'Play',
     'Pausar': 'Pause',
