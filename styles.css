@@ -165,6 +165,7 @@ body::before {
 
 .nav {
   display: flex;
+  margin-left: auto;
   gap: 1.75rem;
 }
 
@@ -384,7 +385,7 @@ body::before {
 
 .caminhos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3rem;
 }
 
@@ -602,6 +603,54 @@ figcaption {
 .tocando .rap-tocar::before {
   -webkit-mask-image: var(--icon-pausar);
           mask-image: var(--icon-pausar);
+}
+
+/* ============================================================
+   POEMAS
+   "A Estrela": de cima para baixo a água escurece e a estrela
+   ao lado das estrofes diminui, até não estar mais lá
+   ============================================================ */
+.poema {
+  display: grid;
+  grid-template-columns: var(--coluna) minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  padding: clamp(1.75rem, 5vw, 4rem);
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse 45% 40% at 84% 16%, rgba(120, 165, 255, 0.38), rgba(120, 165, 255, 0) 100%),
+    linear-gradient(rgba(26, 72, 168, 0.55), rgba(8, 28, 76, 0.85) 45%, #020817 92%);
+}
+
+.poema h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 0.3rem; }
+
+.poema-versos {
+  font-size: clamp(1.3rem, 2.1vw, 1.55rem);
+  line-height: 1.6;
+}
+
+.poema-versos p {
+  --estrela: 0rem;
+  position: relative;
+}
+
+.poema-versos p + p { margin-top: 2.25rem; }
+
+.poema-versos p:nth-child(1) { --estrela: 6rem; --brilho: 1; }
+.poema-versos p:nth-child(2) { --estrela: 3.25rem; --brilho: 0.7; }
+.poema-versos p:nth-child(3) { --estrela: 1.4rem; --brilho: 0.4; }
+
+.poema-versos p::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  width: var(--estrela);
+  height: var(--estrela);
+  transform: translate(50%, -50%);
+  opacity: var(--brilho);
+  background: var(--destaque);
+  -webkit-mask: var(--icon-estrela) no-repeat center / contain;
+          mask: var(--icon-estrela) no-repeat center / contain;
 }
 
 /* ============================================================
@@ -923,11 +972,12 @@ figcaption {
   }
 
   .nav {
+    margin-left: 0;
     justify-content: space-between;
     gap: 0 0.5rem;
   }
 
-  .nav a { font-size: clamp(0.9rem, 4.2vw, 1.1rem); }
+  .nav a { font-size: 1.1rem; }
 
   .hero-grid {
     grid-template-columns: 1fr;
@@ -982,6 +1032,13 @@ figcaption {
     transform: translate(-50%, -50%) rotate(90deg);
   }
 
+  .poema { grid-template-columns: 1fr; }
+  .poema-versos p::after { right: 0.75rem; }
+  .poema-versos p:nth-child(1) { --estrela: 3.5rem; }
+  .poema-versos p:nth-child(1)::after { top: -2.75rem; }
+  .poema-versos p:nth-child(2) { --estrela: 2rem; }
+  .poema-versos p:nth-child(3) { --estrela: 1rem; }
+
   .contato { grid-template-columns: 1fr; gap: 0; padding-top: 1.5rem; }
   .contato-lista { font-size: 1.2rem; }
   .contato-lista > div { grid-template-columns: 6rem minmax(0, 1fr); gap: 0 1rem; }
@@ -995,6 +1052,11 @@ figcaption {
   .rodape-fim { text-align: left; }
 }
 
+/* celular: o menu ocupa duas linhas, em vez de encolher o texto */
+@media (max-width: 480px) {
+  .nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 1.35rem; padding-bottom: 0.3rem; }
+}
+
 /* ============================================================
    ÍCONES (SVG em máscara, herdam a cor do texto)
    ============================================================ */
@@ -1003,6 +1065,7 @@ figcaption {
   --icon-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 12h18M14.5 6l6 6-6 6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --icon-tocar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3.5v17l14-8.5z'/%3E%3C/svg%3E");
   --icon-pausar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z'/%3E%3C/svg%3E");
+  --icon-estrela: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.4 8.6 15.4 11.6 24 12 15.4 12.4 12.4 15.4 12 24 11.6 15.4 8.6 12.4 0 12 8.6 11.6 11.6 8.6 12 0z'/%3E%3C/svg%3E");
   --icon-pdf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2.5V8h5.5'/%3E%3Cpath d='M8.5 13h7M8.5 16.5h7'/%3E%3C/svg%3E");
   --icon-md: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5h8.5'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7.5 18.5l-4 1 1-4z'/%3E%3C/svg%3E");
 }

@@ -23,6 +23,7 @@
     'Notas': 'Notes',
     'Monitorias': 'Teaching',
     'Projetos': 'Projects',
+    'Tangentes': 'Tangents',
     'Contato': 'Contact',
     'Voltar ao topo': 'Back to top',
     'Pausar animação': 'Pause animation',
@@ -39,6 +40,8 @@
       'The figure in the background is a <strong>trefoil knot</strong>: the simplest knot that cannot be undone without cutting the string.',
     'A figura ao fundo é uma <strong>garrafa de Klein</strong>: uma superfície fechada que não separa dentro e fora.':
       'The figure in the background is a <strong>Klein bottle</strong>: a closed surface that does not separate inside from outside.',
+    'A figura ao fundo é a <strong>superfície das tangentes</strong> de uma hélice: formada só por retas, ela pode ser desenrolada num plano sem esticar.':
+      'The figure in the background is the <strong>tangent surface</strong> of a helix: made only of straight lines, it can be unrolled onto a plane without stretching.',
 
     // ---------- início ----------
     'Jeann Rocha — Matemática': 'Jeann Rocha — Mathematics',
@@ -48,8 +51,8 @@
       'Master’s student in Mathematics at IMPA and in Applied Mathematics and Data Science at FGV EMAp.',
     'Faço os dois mestrados ao mesmo tempo, depois de me graduar em Matemática Aplicada pela FGV EMAp. Aqui ficam minhas notas de estudo, os materiais das monitorias e os projetos de que participei.':
       'I am doing both master’s degrees at the same time, after a bachelor’s in Applied Mathematics at FGV EMAp. Here you will find my study notes, the materials from the courses I assisted and the projects I took part in.',
-    'Embora a matemática seja minha paixão, também gosto de escrever poemas, praticar esportes, jogar com os amigos e tocar violão. Ah, e eu fiz um <a href="projetos.html#rap">RAP DE ANÁLISE!!!</a>':
-      'Although mathematics is my passion, I also enjoy writing poems, playing sports, gaming with friends and playing the guitar. Oh, and I made an <a href="projetos.html#rap">ANALYSIS RAP!!!</a>',
+    'Embora a matemática seja minha paixão, também gosto de escrever poemas, desenhar, fazer trocadilhos, praticar esportes, jogar com os amigos e tocar violão. Ah, e eu fiz um <a href="tangentes.html#rap">RAP DE ANÁLISE!!!</a>':
+      'Although mathematics is my passion, I also enjoy writing poems, drawing, making puns, playing sports, gaming with friends and playing the guitar. Oh, and I made an <a href="tangentes.html#rap">ANALYSIS RAP!!!</a>',
     'E-mail': 'Email',
     'Retrato de Jeann Rocha': 'Portrait of Jeann Rocha',
     'Formação': 'Education',
@@ -62,9 +65,11 @@
     'Fui monitor em seis semestres seguidos da graduação. Listas, simulados e soluções de quatro disciplinas estão reunidos aqui.':
       'I was a teaching assistant for six consecutive semesters as an undergraduate. Problem sets, practice exams and solutions from four courses are gathered here.',
     'Ver os materiais': 'See the materials',
-    'Iniciação científica, trabalho de conclusão, programa de mentoria, trabalhos em grupo e projetos independentes.':
-      'Undergraduate research, final thesis, mentoring program, group work and independent projects.',
+    'Iniciação científica, trabalho de conclusão, programa de mentoria e trabalhos em grupo.':
+      'Undergraduate research, final thesis, mentoring program and group work.',
     'Ver os projetos': 'See the projects',
+    'O que eu faço além da matemática: por enquanto, um poema e um rap.': 'What I do besides mathematics: for now, a poem and a rap.',
+    'Sair pela tangente': 'Go off on a tangent',
 
     // ---------- sobre ----------
     'Sobre — Jeann Rocha': 'About — Jeann Rocha',
@@ -86,10 +91,10 @@
     'Na minha opinião, em tempos de Inteligência Artificial, saber programar tem se tornado cada vez mais um gosto pessoal do que uma necessidade. Não é uma crítica, apenas um comentário!':
       'In my opinion, in times of Artificial Intelligence, knowing how to program is becoming more a matter of personal taste than a necessity. That is not a criticism, just a remark!',
     'Fora da matemática': 'Outside mathematics',
-    'Apesar da paixão pela matemática, nem tudo é teorema: escrevo poemas, pratico esportes, jogo com os amigos e toco violão.':
-      'Despite my passion for mathematics, not everything is a theorem: I write poems, play sports, game with friends and play the guitar.',
-    'Às vezes as duas coisas se misturam, e foi assim que eu fiz um <a href="projetos.html#rap">RAP DE ANÁLISE!!!</a>':
-      'Sometimes the two things mix, and that is how I made an <a href="projetos.html#rap">ANALYSIS RAP!!!</a>',
+    'Apesar da paixão pela matemática, nem tudo é teorema: escrevo poemas, pratico esportes, jogo com os amigos e toco violão. Também gosto de desenhar e de fazer trocadilhos (quando reclamam deles, eu saio pela <a href="tangentes.html">tangente</a>).':
+      'Despite my passion for mathematics, not everything is a theorem: I write poems, play sports, game with friends and play the guitar. I also like drawing and making puns (when people complain about them, I go off on a <a href="tangentes.html">tangent</a>).',
+    'Às vezes as coisas se misturam, e foi assim que eu fiz um <a href="tangentes.html#rap">RAP DE ANÁLISE!!!</a>':
+      'Sometimes things mix, and that is how I made an <a href="tangentes.html#rap">ANALYSIS RAP!!!</a>',
 
     // ---------- notas ----------
     'Notas de estudo — Jeann Rocha': 'Study notes — Jeann Rocha',
@@ -162,10 +167,10 @@
 
     // ---------- projetos ----------
     'Projetos — Jeann Rocha': 'Projects — Jeann Rocha',
-    'Projetos de Jeann Rocha: iniciação científica, mentoria, trabalhos em grupo e projetos independentes.':
-      'Projects by Jeann Rocha: undergraduate research, mentoring, group work and independent projects.',
-    'Iniciação científica, mentoria, trabalhos em grupo e projetos independentes, incluindo um rap.':
-      'Undergraduate research, mentoring, group work and independent projects, including a rap.',
+    'Projetos de Jeann Rocha: iniciação científica, mentoria e trabalhos em grupo.':
+      'Projects by Jeann Rocha: undergraduate research, mentoring and group work.',
+    'Iniciação científica, programa de mentoria e trabalhos em grupo.':
+      'Undergraduate research, mentoring program and group work.',
     'Trajetórias simuladas do movimento browniano': 'Simulated paths of Brownian motion',
     'Trajetórias simuladas do movimento browniano. Em creme, uma delas e o maior valor que ela já atingiu.':
       'Simulated paths of Brownian motion. In cream, one of them and the highest value it has reached so far.',
@@ -200,7 +205,21 @@
     'Agrupamento de textos por tema, sem categorias predefinidas. Cada texto vira um vetor, a decomposição em valores singulares reduz a dimensão e os grupos aparecem por semelhança.':
       'Grouping texts by topic, with no predefined categories. Each text becomes a vector, the singular value decomposition reduces the dimension, and the clusters emerge by similarity.',
 
-    // ---------- rap ----------
+    // ---------- tangentes ----------
+    'Tangentes — Jeann Rocha': 'Tangents — Jeann Rocha',
+    'O que Jeann Rocha faz além da matemática: poemas e o RAP de Análise.': 'What Jeann Rocha does besides mathematics: poems and the Analysis RAP.',
+    'A tangente toca a curva num ponto e segue o próprio caminho. Aqui fica o que eu faço além da matemática: por enquanto, um poema e um rap.':
+      'A tangent touches the curve at one point and goes its own way. Here is what I do besides mathematics: for now, a poem and a rap.',
+    'A Estrela': 'The Star',
+    'Poema': 'Poem',
+    'De repente vi uma estrela<br> Uma estrela ali no mar<br> Mas aos poucos eu me afastava<br> E ela continuava lá.':
+      'Suddenly I saw a star<br> A star out on the sea<br> But slowly I was drifting off<br> And there it still would be.',
+    'Gritei em desespero<br> Pois caía sem parar<br> E via aquela estrela<br> Ela continuava lá.':
+      'I cried out in despair<br> For I fell endlessly<br> And I could see that star<br> There it still would be.',
+    'E aos poucos escurecia<br> E a estrela a se apagar<br> A um simples piscar de olhos<br> Ela não estava mais lá.':
+      'And slowly it was growing dark<br> The star was fading from me<br> In the simple blink of an eye<br> It was no longer there to see.',
+    'Não sabia o que era isso<br> Sentia a pressão aumentar<br> Foi aí que percebi<br> Eu estava a me afogar...':
+      'I did not know what this was<br> I felt the pressure on me<br> It was then I realized<br> I was drowning in the sea...',
     'RAP de Análise': 'Analysis RAP',
     'Projeto independente, feito só por mim': 'Independent project, made entirely by me',
     'Um rap sobre Análise Real, em quatro partes. Levei 3 horas para compor.':
