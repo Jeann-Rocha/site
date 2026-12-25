@@ -79,6 +79,23 @@
     </div>
   </footer>
 
+  <!-- O modelo acima é o das listas; os textos de Tangentes mudam o menu, a volta e a figura -->
+  <script>
+    if (/^tangentes\//.test(new URLSearchParams(location.search).get('file'))) {
+      const ativo = document.querySelector('.nav .active');
+      const secao = document.querySelector('.nav a[href="tangentes.html"]');
+      ativo.classList.remove('active');
+      ativo.removeAttribute('aria-current');
+      secao.classList.add('active');
+      secao.setAttribute('aria-current', 'page');
+      const volta = document.querySelector('.viewer-toolbar a');
+      volta.href = 'tangentes.html';
+      volta.textContent = 'Voltar a Tangentes';
+      document.body.dataset.figura = 'tangentes';
+      document.querySelector('.sobre-fundo p').innerHTML = 'A figura ao fundo é a <strong>superfície das tangentes</strong> de uma hélice: formada só por retas, ela pode ser desenrolada num plano sem esticar.';
+    }
+  </script>
+
   <!-- marked.js -->
   <script src="https://cdn.jsdelivr.net/npm/marked@18.4.2/lib/marked.umd.js"></script>
 
