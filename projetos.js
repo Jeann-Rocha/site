@@ -6,6 +6,9 @@
    ============================================================ */
 (function () {
   'use strict';
+  // o rap mudou de página: links antigos continuam funcionando
+  if (location.hash === '#rap') { location.replace('tangentes.html#rap'); return; }
+
   const CREME = '#f6e2ae', CLARO = '#cfe0ff', MEDIO = '#6f9cf5';
   const TAU = Math.PI * 2;
 

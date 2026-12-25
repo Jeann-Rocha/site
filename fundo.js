@@ -19,7 +19,8 @@
     catenoide: { id: 2, raio: 0.86, inclinacao: 1.20, giro: 0.14 },
     trevo:     { id: 3, raio: 1.00, inclinacao: 0.50, giro: 0.12 },
     klein:     { id: 4, raio: 1.00, inclinacao: 0.95, giro: 0.12 },
-    esfera:    { id: 5, raio: 0.82, inclinacao: 1.15, giro: 0.10 }
+    esfera:    { id: 5, raio: 0.82, inclinacao: 1.15, giro: 0.10 },
+    tangentes: { id: 6, raio: 0.86, inclinacao: 1.10, giro: 0.12 }
   };
 
   // figuras e câmera, em comum com retrato.js
@@ -90,13 +91,23 @@
       float c = 2.0 / (exp(y) + exp(-y));
       return vec3(c * cos(l), c * sin(l), c * 0.5 * (exp(y) - exp(-y)));
     }
+    // Superfície formada pelas retas tangentes a uma hélice
+    vec3 tangentes(float u, float t, float par) {
+      float s = u, w = t;
+      if (par > 0.5) { s = t; w = u; }
+      s = (s * 2.0 - 1.0) * TAU * 0.75; w = (w * 2.0 - 1.0) * 1.15;
+      float r = 0.42, h = 0.10 + 0.02 * sin(uTempo * 0.17);
+      vec3 c = vec3(r * cos(s), r * sin(s), h * s);
+      return c + w * 0.72 * normalize(vec3(-r * sin(s), r * cos(s), h));
+    }
     vec3 figura(float f, float u, float t, float par) {
       if (f < 0.5) return hopf(u, t);
       if (f < 1.5) return mobius(u, t, par);
       if (f < 2.5) return catenoide(u, t, par);
       if (f < 3.5) return trevo(u, t);
       if (f < 4.5) return klein(u, t, par);
-      return esfera(u, t);
+      if (f < 5.5) return esfera(u, t);
+      return tangentes(u, t, par);
     }
     vec3 girar(vec3 p) {
       float cz = cos(uGiro + uMouse.x), sz = sin(uGiro + uMouse.x);
