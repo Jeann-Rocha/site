@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Visualizador — Jeann Rocha</title>
   <meta name="description" content="Listas das monitorias de Jeann Rocha.">
+  <script src="idioma.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -86,12 +87,13 @@
     (function () {
       const params = new URLSearchParams(window.location.search);
       const file = params.get('file');
+      const t = window.idioma.t;
       const container = document.getElementById('markdown-content');
 
       const safePattern = /^[a-zA-Z0-9_\-\/\.%\s\(\)]+\.md$/;
 
       if (!file || !safePattern.test(file)) {
-        container.innerHTML = '<p><strong>Arquivo não especificado ou inválido.</strong></p>';
+        container.innerHTML = '<p><strong>' + t('Arquivo não especificado ou inválido.') + '</strong></p>';
         return;
       }
 
@@ -110,13 +112,21 @@
         }
       }
 
-      fetch(file)
+      // Em inglês, usa a versão .en.md da lista, se existir
+      function buscarLista() {
+        if (!window.idioma.ingles) return fetch(file);
+        return fetch(file.replace(/\.md$/, '.en.md')).then(function (r) { return r.ok ? r : fetch(file); });
+      }
+
+      buscarLista()
         .then(function (r) {
-          if (!r.ok) throw new Error('Não foi possível carregar o arquivo (HTTP ' + r.status + ').');
+          if (!r.ok) throw new Error(t('Não foi possível carregar o arquivo (HTTP {n}).', { n: r.status }));
           return r.text();
         })
         .then(function (text) {
           container.innerHTML = marked.parse(text);
+          const tituloLista = container.querySelector('h1');
+          if (tituloLista) document.title = tituloLista.textContent + ' — Jeann Rocha';
 
           // Links externos abrem em nova aba
           container.querySelectorAll('a').forEach(function (a) {
@@ -131,7 +141,7 @@
           typesetMath();
         })
         .catch(function (err) {
-          container.innerHTML = '<p><strong>Erro:</strong> ' + err.message + '</p>';
+          container.innerHTML = '<p><strong>' + t('Erro:') + '</strong> ' + err.message + '</p>';
         });
     })();
   </script>

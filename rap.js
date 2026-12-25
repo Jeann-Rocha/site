@@ -11,6 +11,8 @@
   'use strict';
   const CREME = '#f6e2ae', MEDIO = '#6f9cf5';
 
+  const t = window.idioma.t;
+
   function relogio(s) {
     s = Math.floor(s);
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
@@ -22,7 +24,6 @@
     function montar(item, i) {
       const audio = item.querySelector('audio');
       const tempo = item.querySelector('.rap-parte .suave');
-      const nome = 'parte ' + (i + 1);
       const total = tempo.textContent;
       const partesTotal = total.split(':');
       const segundos = partesTotal[0] * 60 + Number(partesTotal[1]);
@@ -34,7 +35,7 @@
       const barra = document.createElement('input');
       barra.type = 'range';
       barra.min = 0; barra.max = segundos; barra.step = 1; barra.value = 0;
-      barra.setAttribute('aria-label', 'Posição na ' + nome);
+      barra.setAttribute('aria-label', t('Posição na parte {n}', { n: i + 1 }));
       onda.append(tela, barra);
 
       const botao = document.createElement('button');
@@ -59,7 +60,7 @@
       function atualizar() {
         const s = audio.currentTime;
         barra.value = s;
-        barra.setAttribute('aria-valuetext', relogio(s) + ' de ' + total);
+        barra.setAttribute('aria-valuetext', t('{a} de {b}', { a: relogio(s), b: total }));
         tempo.textContent = s ? relogio(s) + ' / ' + total : total;
         desenhar();
       }
@@ -67,8 +68,9 @@
       function estado() {
         const tocando = !audio.paused;
         item.classList.toggle('tocando', tocando);
-        botao.textContent = tocando ? 'Pausar' : 'Ouvir';
-        botao.setAttribute('aria-label', botao.textContent + ' a ' + nome);
+        const acao = tocando ? 'Pausar' : 'Ouvir';
+        botao.textContent = t(acao);
+        botao.setAttribute('aria-label', t(acao + ' a parte {n}', { n: i + 1 }));
       }
 
       botao.addEventListener('click', function () {

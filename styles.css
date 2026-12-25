@@ -165,6 +165,7 @@ body::before {
 
 .nav {
   display: flex;
+  margin-left: auto;
   gap: 1.75rem;
 }
 
@@ -183,6 +184,20 @@ body::before {
   color: var(--tinta);
   text-decoration-color: var(--destaque);
 }
+
+.idioma {
+  min-height: 44px;
+  padding: 0 0 0 1.75rem;
+  font: inherit;
+  font-size: 1.125rem;
+  color: var(--destaque);
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--fio);
+  cursor: pointer;
+}
+
+.idioma:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
 /* ============================================================
    ABERTURA DAS PÁGINAS
@@ -919,6 +934,9 @@ figcaption {
    RESPONSIVO
    ============================================================ */
 @media (max-width: 1000px) {
+  .header-inner { gap: 0 1.25rem; }
+  .nav { gap: 1.1rem; }
+  .idioma { padding-left: 1.1rem; }
   .projetos-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rap-partes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* da parte 2 para a 3 há quebra de linha: a seta fica na diagonal */
@@ -939,6 +957,14 @@ figcaption {
 
   .site-header { position: static; }
 
+  .idioma {
+    position: absolute;
+    top: 0.35rem;
+    right: var(--margem);
+    padding: 0;
+    border: 0;
+  }
+
   .header-inner {
     flex-direction: column;
     align-items: stretch;
@@ -946,6 +972,7 @@ figcaption {
   }
 
   .nav {
+    margin-left: 0;
     justify-content: space-between;
     gap: 0 0.5rem;
   }

@@ -22,7 +22,7 @@
       secao = texto(el.querySelector('h2'));
     }
     const nome = texto(link).replace(/\s*\(\d+ páginas\)$/, '');
-    if (!nome || nome === 'Abrir PDF') return secao;
+    if (!nome || nome === window.idioma.t('Abrir PDF')) return secao;
     return secao ? nome + ' · ' + secao : nome;
   }
 

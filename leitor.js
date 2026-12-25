@@ -4,6 +4,7 @@
    Só abre arquivos .pdf deste site. As páginas são desenhadas pelo PDF.js
    (pasta pdfjs/); aqui ficam os controles, a busca, o painel e a tela cheia.
    ============================================================ */
+const { t, titulo: tituloNoIdioma, ingles } = window.idioma;
 const $ = (id) => document.getElementById(id);
 const leitor = $('leitor'), rolagem = $('rolagem'), aviso = $('aviso');
 const estreita = matchMedia('(max-width: 900px)');
@@ -55,24 +56,24 @@ function falhar(mensagem) {
   if (arquivo) {
     const a = document.createElement('a');
     a.href = arquivo.href;
-    a.textContent = 'Abrir no leitor do navegador';
+    a.textContent = t('Abrir no leitor do navegador');
     aviso.append(a);
   }
   leitor.querySelectorAll('button, input, select').forEach((el) => { el.disabled = true; });
 }
 
 if (arquivo) {
-  const titulo = parametros.get('titulo') || nomeDoArquivo(arquivo);
+  const titulo = tituloNoIdioma(parametros.get('titulo') || nomeDoArquivo(arquivo));
   $('titulo').textContent = titulo;
   $('titulo').title = titulo;
   document.title = titulo + ' — Jeann Rocha';
   $('original').href = arquivo.href;
   iniciar(titulo).catch((erro) => {
     console.error(erro);
-    falhar(erro && erro.status === 404 ? 'Este PDF não foi encontrado.' : 'Não foi possível abrir este PDF.');
+    falhar(t(erro && erro.status === 404 ? 'Este PDF não foi encontrado.' : 'Não foi possível abrir este PDF.'));
   });
 } else {
-  falhar('Nenhum PDF foi escolhido.');
+  falhar(t('Nenhum PDF foi escolhido.'));
 }
 
 async function iniciar(titulo) {
@@ -94,7 +95,7 @@ async function iniciar(titulo) {
     eventBus: eventos,
     linkService: links,
     findController: busca,
-    l10n: new web.GenericL10n('pt-BR'),
+    l10n: new web.GenericL10n(ingles ? 'en-US' : 'pt-BR'),
     annotationMode: pdfjs.AnnotationMode.ENABLE,
     removePageBorders: true
   });
@@ -123,7 +124,7 @@ async function iniciar(titulo) {
       visor.currentPageNumber = pedida;
     } else if (valida(guardada)) {
       visor.currentPageNumber = guardada;
-      oferecer('Continuando da página ' + guardada + '. Ir ao início', () => { visor.currentPageNumber = 1; });
+      oferecer(t('Continuando da página {n}. Ir ao início', { n: guardada }), () => { visor.currentPageNumber = 1; });
     }
   });
   eventos.on('pagerendered', () => {
@@ -188,7 +189,7 @@ async function iniciar(titulo) {
     const origem = local;
     await irAoDestino(destino);
     if (!origem || visor.currentPageNumber === origem.pageNumber) return;
-    oferecer('Voltar à página ' + origem.pageNumber, () => visor.scrollPageIntoView({
+    oferecer(t('Voltar à página {n}', { n: origem.pageNumber }), () => visor.scrollPageIntoView({
       pageNumber: origem.pageNumber,
       destArray: [null, { name: 'XYZ' }, origem.left, origem.top, null],
       ignoreDestinationZoom: true
@@ -273,12 +274,12 @@ async function iniciar(titulo) {
   }
   function contar({ current, total }) {
     if (!textoBusca.value) conta.textContent = '';
-    else if (total) conta.textContent = (current || 1) + ' de ' + total;
+    else if (total) conta.textContent = t('{a} de {b}', { a: current || 1, b: total });
   }
   eventos.on('updatefindmatchescount', ({ matchesCount }) => contar(matchesCount));
   eventos.on('updatefindcontrolstate', ({ state, matchesCount }) => {
-    if (state === web.FindState.PENDING) conta.textContent = 'Buscando…';
-    else if (state === web.FindState.NOT_FOUND) conta.textContent = textoBusca.value ? 'Nada' : '';
+    if (state === web.FindState.PENDING) conta.textContent = t('Buscando…');
+    else if (state === web.FindState.NOT_FOUND) conta.textContent = textoBusca.value ? t('Nada') : '';
     else contar(matchesCount);
   });
   textoBusca.addEventListener('input', () => procurar(''));
@@ -343,7 +344,7 @@ async function iniciar(titulo) {
       item.type = 'button';
       item.className = 'miniatura';
       item.dataset.pagina = n;
-      item.setAttribute('aria-label', 'Página ' + n);
+      item.setAttribute('aria-label', t('Página {n}', { n }));
       const vazia = document.createElement('span');
       vazia.className = 'miniatura-vazia';
       vazia.style.aspectRatio = width + ' / ' + height;
@@ -532,8 +533,9 @@ async function iniciar(titulo) {
     if (ativa === cheia()) return;
     leitor.classList.toggle('cheia', ativa);
     botoes('cheia').forEach((b) => {
-      b.setAttribute('aria-label', ativa ? 'Sair da tela cheia' : 'Tela cheia');
-      b.title = (ativa ? 'Sair da tela cheia' : 'Tela cheia') + ' (F)';
+      const nome = t(ativa ? 'Sair da tela cheia' : 'Tela cheia');
+      b.setAttribute('aria-label', nome);
+      b.title = nome + ' (F)';
     });
     const pagina = visor.currentPageNumber;
     if (ativa) {
